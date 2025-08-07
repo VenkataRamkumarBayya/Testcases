@@ -1,0 +1,21 @@
+{
+  "testcases": {
+    "Sauce-Demo-Application": {
+      "testcases": {
+        "Sauce-Demo-Application": {
+          "grouped_user_stories": {
+            "Authentication": [
+              {
+                "number": 1,
+                "title": "...",
+                "acceptance_criteria": [
+                  "..."
+                ]
+              }
+            ]
+          }
+        }
+      }
+    }
+  }
+}

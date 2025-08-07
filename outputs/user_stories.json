@@ -1,0 +1,17 @@
+{
+  "Sauce-Demo-Application": {
+    "Sauce-Demo-Application": {
+      "grouped_user_stories": {
+        "Authentication": [
+          {
+            "number": 1,
+            "title": "...",
+            "acceptance_criteria": [
+              "..."
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

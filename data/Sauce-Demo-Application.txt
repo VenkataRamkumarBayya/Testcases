@@ -1,0 +1,78 @@
+Sauce Demo Application - Requirement Document
+1. Overview
+Sauce Demo is a sample e-commerce application used to demonstrate automated UI testing. It allows users to log in, view products, add items to the cart, proceed to checkout, and view order confirmations.
+
+2. Purpose
+This document outlines the requirements for the Sauce Demo web application, to be used as a basis for test automation planning and functional validation.
+
+3. Stakeholders
+* QA Team
+* Developers
+* Automation Engineers
+* Project Managers
+
+4. Scope
+* Desktop web application (https://www.saucedemo.com/)
+* Core features: Authentication, Product Listing, Cart, Checkout
+
+5. Functional Requirements
+5.1 Authentication
+* The system shall provide a login page for user authentication.
+* The following standard users must be supported:
+o standard_user
+o locked_out_user
+o problem_user
+o performance_glitch_user
+* The system must display an error for invalid username/password.
+* "Login" button must be enabled only when username and password fields are populated.
+5.2 Product Listing
+* After successful login, the user shall be redirected to the Products page.
+* Products shall be displayed as a grid with the following details:
+o Product Name
+o Product Image
+o Price
+o Description
+o "Add to Cart" button
+* Users shall be able to sort products (by Name A-Z, Z-A, Price low-high, high-low).
+* Product details page must be accessible via product name or image.
+5.3 Shopping Cart
+* The system shall allow users to add products to the cart from the product list or product details page.
+* Cart icon in the header must display the number of items in the cart.
+* Clicking the cart icon navigates to the Cart page showing all selected items, with options to remove items or continue shopping.
+5.4 Checkout Process
+* The system shall allow users to proceed to checkout from the Cart page.
+* Checkout involves:
+1. Information Step: User enters First Name, Last Name, and Postal Code.
+2. Overview Step: User reviews order summary, items, and total price.
+3. Completion: User completes the order and receives a confirmation page.
+* Users should be able to cancel checkout at any stage before completion.
+5.5 Logout
+* Users shall be able to log out from any page via the menu.
+* On logout, the user is redirected to the login page.
+5.6 Error Handling
+* Locked out users should see an appropriate error message.
+* Empty required fields should prompt the user with a validation error.
+* Performance glitches, if simulated, must not break core user flows.
+
+6. Non-Functional Requirements
+* Usability: UI should be intuitive and easy to navigate.
+* Performance: All pages should load within 2 seconds under normal conditions.
+* Security: Password field should be masked. Sessions must expire on logout.
+* Accessibility: All buttons and fields should be accessible via keyboard.
+* Compatibility: Application should work on latest versions of Chrome, Firefox, and Edge.
+
+7. Out of Scope
+* Mobile app version
+* Admin or backend functionality
+* Payment gateway integration
+
+8. Test Data (for reference)
+UsernamePasswordExpected Behaviorstandard_usersecret_sauceLogin Successlocked_out_usersecret_sauceError Messageproblem_usersecret_sauceGlitch/bug for negative testperformance_glitch_usersecret_sauceDelayed login (perf test)
+9. Assumptions
+* All test users and data will be available in the application as per documentation.
+* The site will be available at https://www.saucedemo.com/.
+
+10. References
+* Sauce Demo App
+* Sauce Demo Documentation
+
