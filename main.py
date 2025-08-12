@@ -1,47 +1,71 @@
 import json, os
-from ml_models import (
-    quin_prompt_extract_app_name,
-    extract_user_stories,
-    generate_test_cases
-)
+from pathlib import Path
+from model import quin_prompt_extract_app_name, extract_user_stories
 
-OUTPUT_FILE = os.getenv("OUTPUT_FILE", "outputs/testcases.json")
 USER_STORIES_OUTPUT_FILE = os.getenv("USER_STORIES_OUTPUT_FILE", "outputs/user_stories.json")
+INPUT_DIR = "data"
 
-input_dir = "data"
-input_files = [os.path.join(input_dir, f) for f in os.listdir(input_dir) if f.endswith(".txt")]
+def run_batch():
+    in_dir = Path(INPUT_DIR)
+    if not in_dir.exists():
+        raise FileNotFoundError(f"Input folder '{INPUT_DIR}' not found.")
+    txt_files = sorted(in_dir.glob("*.txt"))
 
-final_output = {"testcases": {}}
-user_stories_output = {}
+    final = {}
+    Path("outputs").mkdir(exist_ok=True)
 
-os.makedirs("outputs", exist_ok=True)
+    for p in txt_files:
+        print(f"\n=== Processing: {p.name} ===")
+        raw = p.read_text(encoding="utf-8")
 
-if not os.path.exists(input_dir):
-    raise FileNotFoundError(f"Input folder '{input_dir}' not found.")
+        app_name = quin_prompt_extract_app_name(raw)
+        print("App Name:", app_name)
 
-for input_file_path in input_files:
-    file_name = os.path.splitext(os.path.basename(input_file_path))[0]
+        stories = extract_user_stories(raw)
+        if stories:
+            final[app_name] = stories
+        else:
+            print(f"⚠️ No stories extracted for {p.name}")
 
-    with open(input_file_path, "r", encoding="utf-8") as f:
-        raw_text = f.read()
+    Path(USER_STORIES_OUTPUT_FILE).write_text(json.dumps(final, indent=2), encoding="utf-8")
+    print(f"\nUser stories generated in {USER_STORIES_OUTPUT_FILE}")
 
-    print(f"Extracting application name from {file_name}...")
-    app_name = quin_prompt_extract_app_name(raw_text)
-    print("📛 App Name:", app_name)
+if __name__ == "__main__":
+    run_batch()
 
-    print(f"Extracting user stories from {file_name} using QUiN model...")
-    stories = extract_user_stories(raw_text, app_name)
-    user_stories_output[file_name] = stories
 
-    print(f"Generating test cases from {file_name} using QUiN model...")
-    testcases = generate_test_cases(stories)
-    final_output["testcases"][file_name] = testcases
+# import json, os
+# from pathlib import Path
+# from model import quin_prompt_extract_app_name, extract_user_stories
 
-# Save output files
-with open(OUTPUT_FILE, "w", encoding="utf-8") as out:
-    json.dump(final_output, out, indent=2)
-print(f"Test cases generated in {OUTPUT_FILE}")
+# USER_STORIES_OUTPUT_FILE = os.getenv("USER_STORIES_OUTPUT_FILE", "outputs/user_stories.json")
+# INPUT_DIR = "data"
 
-with open(USER_STORIES_OUTPUT_FILE, "w", encoding="utf-8") as out:
-    json.dump(user_stories_output, out, indent=2)
-print(f"User stories generated in {USER_STORIES_OUTPUT_FILE}")
+# def run_batch():
+#     in_dir = Path(INPUT_DIR)
+#     if not in_dir.exists():
+#         raise FileNotFoundError(f"Input folder '{INPUT_DIR}' not found.")
+#     txt_files = sorted(in_dir.glob("*.txt"))
+
+#     final = {}
+#     Path("outputs").mkdir(exist_ok=True)
+
+#     for p in txt_files:
+#         print(f"\n=== Processing: {p.name} ===")
+#         raw = p.read_text(encoding="utf-8")
+
+#         app_name = quin_prompt_extract_app_name(raw)
+#         print("App Name:", app_name)
+
+#         stories = extract_user_stories(raw)
+#         if stories:
+#             final[app_name] = stories
+#         else:
+#             print(f"⚠️ No stories extracted for {p.name}")
+
+#     Path(USER_STORIES_OUTPUT_FILE).write_text(json.dumps(final, indent=2), encoding="utf-8")
+#     print(f"\nUser stories generated in {USER_STORIES_OUTPUT_FILE}")
+
+# if __name__ == "__main__":
+#     run_batch()
+

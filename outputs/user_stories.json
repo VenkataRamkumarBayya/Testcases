@@ -1,17 +1,41 @@
 {
-  "Sauce-Demo-Application": {
-    "Sauce-Demo-Application": {
-      "grouped_user_stories": {
-        "Authentication": [
-          {
-            "number": 1,
-            "title": "...",
-            "acceptance_criteria": [
-              "..."
-            ]
-          }
-        ]
-      }
+  "Sauce_Demo": {
+    "grouped_user_stories": {
+      "FeatureName": [
+        {
+          "number": 1,
+          "title": "Login",
+          "acceptance_criteria": [
+            "Valid username and password"
+          ],
+          "description": "The system should display an error for invalid username/password"
+        },
+        {
+          "number": 2,
+          "title": "Product Listing",
+          "acceptance_criteria": [
+            "Standard users only"
+          ],
+          "description": "After successful login, the user shall be redirected to the Products page."
+        },
+        {
+          "number": 3,
+          "title": "Shopping Cart",
+          "acceptance_criteria": [
+            "Add products to the cart from the product list or product details page"
+          ],
+          "description": "Users shall be able to add products to the cart from the product list or product details page."
+        },
+        {
+          "number": 4,
+          "title": "Checkout Process",
+          "acceptance_criteria": [
+            "Return only one JSON object",
+            "Wrapped exactly as: <json>"
+          ],
+          "description": "The system shall allow users to proceed to checkout from the Cart page."
+        }
+      ]
     }
   }
 }
